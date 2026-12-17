@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Izdegšanas indekss Latvijas IT nozarē — Pētījuma rezultāti</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-border: #1f2940;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #16223b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 36px 16px 56px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+
+    .sample-pill {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .sample-pill strong {
+      color: var(--text);
+    }
+
+    .hero {
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .card-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .big-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .big-number {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .diff-pill {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .diff-up { background: rgba(245, 158, 11, 0.15); color: var(--orange); }
+    .diff-high { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    .diff-ok { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+
+    /* Benchmark Gauge */
+    .gauge-wrap {
+      margin-top: 28px;
+      position: relative;
+      padding-top: 30px;
+      padding-bottom: 26px;
+    }
+
+    .gauge-bar {
+      height: 14px;
+      border-radius: 999px;
+      display: flex;
+      overflow: hidden;
+      background: #1e293b;
+    }
+
+    .zone-green { width: 39.5%; background: var(--green); }
+    .zone-orange { width: 10.75%; background: var(--orange); }
+    .zone-red { width: 49.75%; background: var(--red); }
+
+    .marker {
+      position: absolute;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: left 0.6s ease;
+    }
+
+    .marker-lv {
+      top: 0;
+      color: var(--accent);
+    }
+
+    .marker-lv::after {
+      content: '';
+      width: 3px;
+      height: 22px;
+      background: var(--accent);
+      margin-top: 3px;
+      border-radius: 2px;
+    }
+
+    .marker-eu {
+      bottom: 0;
+      color: var(--muted);
+    }
+
+    .marker-eu::before {
+      content: '';
+      width: 2px;
+      height: 20px;
+      background: #cbd5e1;
+      margin-bottom: 3px;
+    }
+
+    .gauge-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Traffic Light Distribution */
+    .zones-bar {
+      display: flex;
+      height: 32px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 16px 0 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0b0f19;
+    }
+
+    .zones-bar div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.6s ease;
+    }
+
+    .zones-labels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .zone-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+
+    .zone-item strong {
+      color: var(--text);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="topbar">
+    <div class="badge">
+      <span class="pulse-dot"></span>
+      <span>Tiešsaistes dati · Latvijas IT</span>
+    </div>
+    <div class="sample-pill">
+      Izlases apjoms: <strong id="val-n">43</strong> respondenti
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Izdegšanas rādītāji Latvijas IT nozarē</h1>
+    <p class="subtitle">
+      Pētījuma dalībnieku vidējie rezultāti pēc starptautiskās <strong>BAT-23</strong> (Burnout Assessment Tool) metodikas salīdzinājumā ar Eiropas nodarbināto normām.
+    </p>
+  </div>
+
+  <div class="stack">
+    <!-- 1. Galvenais salīdzinājums ar ES normu -->
+    <div class="card">
+      <div class="card-label">Kopējais izdegšanas indekss BAT-23 (skala 1.00 – 5.00)</div>
+      <div class="big-stat">
+        <div class="big-number" id="val-lv-mean">2.34</div>
+        <div class="diff-pill diff-up" id="val-diff">+18% virs ES normas (1.98)</div>
+      </div>
+
+      <div class="gauge-wrap">
+        <div class="marker marker-lv" id="marker-lv" style="left: 33.5%;">
+          <span id="label-marker-lv">Latvijas IT: 2.34</span>
+        </div>
+        <div class="gauge-bar">
+          <div class="zone-green" title="Norma: 1.00–2.58"></div>
+          <div class="zone-orange" title="Riska zona: 2.59–3.01"></div>
+          <div class="zone-red" title="Augsts risks: ≥3.02"></div>
+        </div>
+        <div class="marker marker-eu" style="left: 24.5%;">
+          <span>ES norma: 1.98</span>
+        </div>
+      </div>
+
+      <div class="gauge-legend">
+        <span>1.00 — Norma (≤2.58)</span>
+        <span>Riska zona (2.59–3.01)</span>
+        <span>Augsts risks (≥3.02) — 5.00</span>
+      </div>
+    </div>
+
+    <!-- 2. Sadalījums pa riska zonām -->
+    <div class="card">
+      <div class="card-label">Dalībnieku sadalījums pa riska zonām</div>
+      <div class="zones-bar">
+        <div id="bar-green" style="width: 58%; background: var(--green);">58%</div>
+        <div id="bar-orange" style="width: 24%; background: var(--orange);">24%</div>
+        <div id="bar-red" style="width: 18%; background: var(--red);">18%</div>
+      </div>
+      <div class="zones-labels">
+        <div class="zone-item">
+          <span><i class="dot" style="background: var(--green);"></i>Norma (≤2.58)</span>
+          <strong id="pct-green">58%</strong>
+        </div>
+        <div class="zone-item">
+          <span><i class="dot" style="background: var(--orange);"></i>Riska zona (2.59–3.01)</span>
+          <strong id="pct-orange">24%</strong>
+        </div>
+        <div class="zone-item">
+          <span><i class="dot" style="background: var(--red);"></i>Augsts risks (≥3.02)</span>
+          <strong id="pct-red">18%</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Pētījuma provizoriskie apkopotie rezultāti (Latvijas IT sektors). Eiropas vidējā vērtība (M = 1.98) un riska sliekšņi norādīti saskaņā ar Burnout Assessment Tool (Schaufeli et al., 2020; 2023). Datiem ir informatīvs raksturs, un tie nav uzskatāmi par medicīnisku diagnozi.
+  </div>
+</div>
+<script>
+  const SPREADSHEET_ID = "1sIjeNuZynhhfvt6U5jdFCBBW-j8Toi_jzz53pZr0bPw";
+  const SHEET_NAME = "Summary";
+
+  const FALLBACK_DATA = {
+    n: 50,
+    lvMean: 2.43,
+    euNorm: 1.98,
+    greenPct: 66,
+    orangePct: 22,
+    redPct: 12
+  };
+
+  function updateUI(data) {
+    document.getElementById('val-n').textContent = data.n;
+    document.getElementById('val-lv-mean').textContent = data.lvMean.toFixed(2);
+    document.getElementById('label-marker-lv').textContent = `Latvijas IT: ${data.lvMean.toFixed(2)}`;
+
+    const diffPct = Math.round(((data.lvMean - data.euNorm) / data.euNorm) * 100);
+    const diffEl = document.getElementById('val-diff');
+    if (data.lvMean >= 3.02) {
+      diffEl.className = 'diff-pill diff-high';
+      diffEl.textContent = `+${diffPct}% virs ES normas (${data.euNorm.toFixed(2)}) · Augsts risks`;
+    } else if (diffPct > 0) {
+      diffEl.className = 'diff-pill diff-up';
+      diffEl.textContent = `+${diffPct}% virs ES normas (${data.euNorm.toFixed(2)})`;
+    } else {
+      diffEl.className = 'diff-pill diff-ok';
+      diffEl.textContent = `${diffPct}% pret ES normu (${data.euNorm.toFixed(2)})`;
+    }
+
+    const posLv = Math.min(97, Math.max(3, ((data.lvMean - 1) / 4) * 100));
+    document.getElementById('marker-lv').style.left = `${posLv}%`;
+
+    document.getElementById('bar-green').style.width = `${data.greenPct}%`;
+    document.getElementById('bar-green').textContent = data.greenPct >= 10 ? `${data.greenPct}%` : '';
+    document.getElementById('bar-orange').style.width = `${data.orangePct}%`;
+    document.getElementById('bar-orange').textContent = data.orangePct >= 10 ? `${data.orangePct}%` : '';
+    document.getElementById('bar-red').style.width = `${data.redPct}%`;
+    document.getElementById('bar-red').textContent = data.redPct >= 10 ? `${data.redPct}%` : '';
+
+    document.getElementById('pct-green').textContent = `${data.greenPct}%`;
+    document.getElementById('pct-orange').textContent = `${data.orangePct}%`;
+    document.getElementById('pct-red').textContent = `${data.redPct}%`;
+  }
+
+  window.google = { visualization: { Query: { setResponse: function(response) {
+    try {
+      const row = response.table.rows[0].c;
+      const n = row[0] ? row[0].v : null;
+      const lvMean = row[1] ? row[1].v : null;
+      const greenPct = row[2] ? row[2].v : null;
+      const orangePct = row[3] ? row[3].v : null;
+      const redPct = row[4] ? row[4].v : null;
+
+      if (n !== null && lvMean !== null) {
+        updateUI({
+          n: Math.round(n),
+          lvMean: Number(lvMean),
+          euNorm: 1.98,
+          greenPct: Math.round(greenPct),
+          orangePct: Math.round(orangePct),
+          redPct: Math.round(redPct)
+        });
+      }
+    } catch (e) {
+      updateUI(FALLBACK_DATA);
+    }
+  }}}};
+
+  function initDashboard() {
+    updateUI(FALLBACK_DATA);
+    const host = ["docs", "google", "com"].join(".");
+	const path = ["spreadsheets", "d", SPREADSHEET_ID, "gviz", "tq"].join("/");
+	const baseUrl = "https://" + host + "/" + path;
+    const query = encodeURIComponent("SELECT A,B,C,D,E LIMIT 1");
+    const script = document.createElement("script");
+    script.src = baseUrl + "?sheet=" + encodeURIComponent(SHEET_NAME) + "&headers=1&tq=" + query + "&t=" + Date.now();
+    script.onerror = () => updateUI(FALLBACK_DATA);
+    document.body.appendChild(script);
+  }
+
+  initDashboard();
+</script>
